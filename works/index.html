@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案件外での作品例 — N.M. Freelance Engineer</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-head" id="siteHead">
+  <div class="mark"><a href="../" style="text-decoration:none;color:inherit;">N.M<span>.</span> / ENGINEER</a></div>
+  <nav>
+    <a href="../#about">PROFILE</a>
+    <a href="../#skills">SKILLS</a>
+    <a href="../#projects">WORKS</a>
+    <a href="../career/">全経歴</a>
+    <a href="./" aria-current="page">作品例</a>
+    <a href="../#contact">CONTACT</a>
+  </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替え">LIGHT / DARK</button>
+</header>
+
+<main>
+
+<section class="subpage-head">
+  <div class="gridpaper" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="back-link" href="../"><span class="arw">←</span> ポートフォリオトップへ戻る</a>
+    <p class="eyebrow">PERSONAL WORKS — 案件外での作品例</p>
+    <h1>興味と学習から生まれた、8つの作品</h1>
+    <p class="lead">受託案件とは別に、個人の興味や技術習得のために開発してきたアプリ・評価ボードです。Androidアプリ3本はGoogle Playで公開し、Miracastアプリは累計100万ダウンロードを超えました。マイコンの評価ボードから100万DL級のアプリまで、レイヤーを問わず「作りたいものを自分の手で形にする」姿勢の記録です。</p>
+  </div>
+</section>
+
+<section class="subpage-body">
+  <div class="wrap">
+    <div class="works-grid">
+      <article class="work-item reveal" id="miracast">
+        <figure class="work-figure">
+          <img src="../assets/img/miracast.jpg" alt="Wifi-Display (Miracast) sinkのGoogle Play ストア掲載ページ" loading="lazy">
+          <figcaption>Google Play ストア掲載ページ</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2016</span>
+          <h3>Wifi-Display (Miracast) sink</h3>
+          <span class="w-badge">累計 100万ダウンロード超</span>
+          <p>Android端末同士でMiracastによるスクリーンミラーリングを可能にするアプリ。当時のAndroidにはMiracast受信側(sink)になれる標準機能やアプリがほぼ皆無だったため需要を見込んで開発・公開したところ、最初の1年半ほどで100万ダウンロードを達成。ほぼ海外ユーザーからの需要でした。</p>
+          <p>通信ネゴシエーションとなるRTSP(Real Time Streaming Protocol)の部分はJavaで実装し、RTPによる映像音声の受信・ストリーミング再生はLinuxで実績のあるマルチメディアミドルウェアGstreamerをAndroid上でJNI経由で動作させて実現。（Android 8以降で動作しなくなりメンテナンスは断念）</p>
+          <div class="work-tags"><span class="tag">Android</span><span class="tag">Java</span><span class="tag">JNI / C++</span><span class="tag">Gstreamer</span><span class="tag">RTSP / RTP</span></div>
+          <div class="work-links"><a href="https://gstreamer.freedesktop.org/" target="_blank" rel="noopener">Gstreamer ↗</a></div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" id="slowplayer">
+        <figure class="work-figure">
+          <img src="../assets/img/slowplayer.jpg" alt="スロー・コマ送りプレーヤーのGoogle Play ストア掲載ページ" loading="lazy">
+          <figcaption>Google Play ストア掲載ページ</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2017 — 2021</span>
+          <h3>スロー・コマ送りプレーヤー</h3>
+          <span class="w-badge">累計 10万ダウンロード超</span>
+          <p>スロー・倍速再生やコマ送りが可能なAndroid向け動画プレイヤー。スロー・倍速再生時に音声がちゃんと再生できる点がウリで、コマ送り・一時停止時に表示中の映像を画像ファイルとして保存することもできます。</p>
+          <p>当時のAndroid動画プレイヤーはコマ送りができない、スロー再生時に音が出ない・音程が変わってしまうものが多かったため、需要を見込んで開発。Linuxで実績のあるGstreamerをAndroidでJNIを使って動作させ、スロー再生やコマ送り、画像抽出等の機能を実現しています。</p>
+          <div class="work-tags"><span class="tag">Android</span><span class="tag">Java</span><span class="tag">JNI</span><span class="tag">Gstreamer</span></div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" id="mp3">
+        <figure class="work-figure">
+          <img src="../assets/img/mp3.jpg" alt="MP3 音楽プレイヤーのGoogle Play ストア掲載ページ" loading="lazy">
+          <figcaption>Google Play ストア掲載ページ</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2023 — 2024</span>
+          <h3>MP3 音楽プレイヤー</h3>
+          
+          <p>シンプルなデザインで使いやすいAndroid向け音楽再生プレイヤー。画面は全てFlutterで開発し、音再生周りはNative(Kotlin)で実装しています。数年で身につけたFlutter開発の総まとめとして制作しました。</p>
+          <p>シャッフル／ループ再生、アーティスト・アルバム・フォルダ・プレイリスト別表示、5バンドイコライザーと低音ブースト、バックグラウンド再生、再生速度変更、ID3v2タグ(USLT)による歌詞表示、ライト／ダークテーマ対応など、一般的な音楽プレイヤーに求められる機能を幅広く実装。</p>
+          <div class="work-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Kotlin</span></div>
+          <div class="work-links"><a href="https://play.google.com/store/apps/details?id=jp.ddo.pgnishikawa.audioplayer" target="_blank" rel="noopener">Google Play で見る ↗</a></div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" id="pachi">
+        <figure class="work-figure">
+          <img src="../assets/img/pachi.jpg" alt="パチ収支のGoogle Play ストア掲載ページ" loading="lazy">
+          <figcaption>Google Play ストア掲載ページ</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2013 — 2021</span>
+          <h3>パチ収支</h3>
+          <span class="w-badge">累計 10万ダウンロード超</span>
+          <p>パチンコ・スロットの収支を管理するAndroidアプリ。入力した収支データをもとに、様々な条件での絞り込み表示や分析グラフ表示ができます。</p>
+          <p>Androidスマホアプリを個人で開発しようと思い、最初に作成したアプリ。当時フリーランス案件としてスマホアプリの仕事の募集は皆無だったため、一から勉強しながら作成した思い出深い一本です。EclipseとJava、データ保存にSQLiteを使用。</p>
+          <div class="work-tags"><span class="tag">Android</span><span class="tag">Java</span><span class="tag">Eclipse</span><span class="tag">SQLite</span></div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" id="oled">
+        <figure class="work-figure">
+          <img src="../assets/img/oled.png" alt="有機ELディスプレイ評価ボードの評価ボード外観（ASCII文字表示／ビットマップ表示）" loading="lazy">
+          <figcaption>評価ボード外観（ASCII文字表示／ビットマップ表示）</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2009</span>
+          <h3>有機ELディスプレイ評価ボード</h3>
+          
+          <p>当時注目が高まっていた有機EL(OLED)ディスプレイを制御し、画像や文字を表示させてみたいという個人的な興味で作成した評価ボード。細かいグラフィック表示が可能な表示器の制御は経験がなく、良い学習になりました。</p>
+          <p>OLEDドライバIC(SH1101A)を使用したグラフィック表示制御。8bitデータバスおよびGPIOによりドライバICを制御する方法を習得。Windowsで作成した画像ファイルをそのまま表示データとして使うため、BITMAPファイルフォーマットについても調査しました。</p>
+          <div class="work-tags"><span class="tag">組み込みシステム</span><span class="tag">マイコン</span><span class="tag">C</span><span class="tag">SH1101A</span></div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" id="v850">
+        <figure class="work-figure">
+          <img src="../assets/img/v850.png" alt="V850 評価用ボードの評価ボードの外観・回路図" loading="lazy">
+          <figcaption>評価ボードの外観・回路図</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2008</span>
+          <h3>V850 評価用ボード</h3>
+          
+          <p>あるプロジェクトの開発初期段階で、ハードウェアが未完成の時期にソフトウェアを先行開発するために作成した評価ボード。これのおかげでV850マイコンの基本的なペリフェラルのドライバを先行して開発・テストできました。</p>
+          <p>GPIO制御(スイッチ・LED)、A/D変換によるアナログ電圧取得、I2Cバス通信(EEPROM読み書き)、UART通信(デバッグコンソール)、SPI通信(SDカード／オープンなFATファイルシステム接続) など、幅広いペリフェラル制御を実装・評価しました。</p>
+          <div class="work-tags"><span class="tag">組み込みシステム</span><span class="tag">マイコン</span><span class="tag">C</span><span class="tag">V850</span></div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" id="usbbulk">
+        <figure class="work-figure">
+          <img src="../assets/img/usbbulk.png" alt="USBバルク転送ターゲットデバイスの自作USBターゲットデバイスの回路図" loading="lazy">
+          <figcaption>自作USBターゲットデバイスの回路図</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2009</span>
+          <h3>USBバルク転送ターゲットデバイス</h3>
+          
+          <p>あるUSB機器のWindows版デバイスドライバを開発するにあたり、学習用の制御対象として自作したデバイス。USBホスト側からバルク転送されたデータを文字列としてLCDに出力するシンプルなものです。</p>
+          <p>実案件の制御対象は完成済みのお客様製品でファームウェアをいじれず、ドライバ理解のターゲットには不向き。そこでターゲット側の動作も全て把握できる自作環境で十分に学習した上で、実製品用のドライバ開発に臨みました。USBターゲットコントローラのファームウェア、WDMモデルのデバイスドライバ、Windowsカーネルデバッグの手法を習得。</p>
+          <div class="work-tags"><span class="tag">Windowsドライバ</span><span class="tag">USBバルク転送</span><span class="tag">AN2131</span><span class="tag">C</span></div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" id="lannode">
+        <figure class="work-figure">
+          <img src="../assets/img/lannode.jpg" alt="LAN Node ManagerのLAN Node Manager 動作画面" loading="lazy">
+          <figcaption>LAN Node Manager 動作画面</figcaption>
+        </figure>
+        <div class="work-body">
+          <span class="w-year">2007</span>
+          <h3>LAN Node Manager</h3>
+          
+          <p>ネットワークに接続されているノードを自動検出したり、稼働中のサービスを検出(ポートスキャン)したりできるWindowsデスクトップアプリ。ネットワークプログラミングとWindowsアプリ開発の学習用に作成しました。</p>
+          <p>WTL(Windows Template Library)とVC++によるアプリ実装、WinPcapライブラリを使ったパケット監視、Ethernet(レイヤ2)の生パケット(ARP等)の送受、TCP/UDP通信などを実装。Vectorにて公開しています（現在のWindowsでは動作しない可能性があります）。</p>
+          <div class="work-tags"><span class="tag">Windows / WTL</span><span class="tag">VC++</span><span class="tag">WinPcap</span><span class="tag">TCP/UDP / ARP</span></div>
+          <div class="work-links"><a href="http://www.vector.co.jp/soft/winnt/net/se438684.html" target="_blank" rel="noopener">Vector で見る ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="wrap cta-inner">
+    <p class="eyebrow">CONTACT</p>
+    <h2>「作りたいものを自分で作れる」エンジニアを<br>お探しでしたら。</h2>
+    <p>個人開発で培った企画から実装・公開までの一貫した経験を、案件でも活かせます。resume.idの実績ページからお気軽にご相談ください。</p>
+    <a class="btn btn-primary" href="https://www.resume.id/pgnishi/works" target="_blank" rel="noopener">案件を相談する ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot wrap">
+  <span>N.M. — FREELANCE ENGINEER</span>
+  <span>PORTFOLIO REV. 2026-07</span>
+</footer>
+
+<script src="../js/main.js" defer></script>
+
+</body>
+</html>
