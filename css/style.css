@@ -238,11 +238,51 @@ p{margin:0;}
   border-bottom:1px solid var(--line);
   overflow:hidden;
 }
+/* hardware-cluster cover photo, emerging on the right; scrims use --bg so it
+   adapts to both themes and keeps the left-hand text fully legible */
+.hero-photo{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:
+    linear-gradient(90deg,
+      var(--bg) 0%,
+      var(--bg) 44%,
+      color-mix(in srgb, var(--bg) 34%, transparent) 74%,
+      color-mix(in srgb, var(--bg) 52%, transparent) 100%),
+    linear-gradient(180deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 12%, transparent) 32%,
+      color-mix(in srgb, var(--bg) 16%, transparent) 68%,
+      var(--bg) 100%),
+    url("../assets/img/hero-cover.jpg");
+  background-size:cover, cover, cover;
+  background-position:center, center, right center;
+  background-repeat:no-repeat;
+  pointer-events:none;
+}
+.hero .gridpaper{z-index:1;}
 .hero-inner{
+  position:relative;
+  z-index:2;
   display:grid;
   grid-template-columns:1fr;
   gap:var(--space-6);
   width:100%;
+}
+@media (max-width:720px){
+  /* on narrow screens the text is full-width, so drop the photo to a faint
+     band at the very bottom instead of behind the copy */
+  .hero-photo{
+    background-image:
+      linear-gradient(180deg,
+        var(--bg) 0%,
+        var(--bg) 58%,
+        color-mix(in srgb, var(--bg) 40%, transparent) 100%),
+      url("../assets/img/hero-cover.jpg");
+    background-size:cover, cover;
+    background-position:center, center bottom;
+  }
 }
 .hero-kicker{
   font-family:var(--font-mono);
@@ -393,10 +433,9 @@ p{margin:0;}
 .strata-dot{
   width:.55em;height:.55em;
   border-radius:50%;
-  background:var(--line-strong);
+  background:var(--accent);
   flex:none;
 }
-.strata-row.is-core .strata-dot{background:var(--accent);}
 .strata-jp{font-size:.92rem;color:var(--ink);flex:1;}
 .strata-en{
   font-family:var(--font-mono);
@@ -942,6 +981,31 @@ p{margin:0;}
   height:auto;
   display:block;
 }
+/* crossfade slideshow (外観 ⇄ 回路図) */
+.slideshow{
+  position:relative;
+  aspect-ratio:3 / 2;
+  background:#fff;
+  overflow:hidden;
+}
+.slideshow .slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:.6rem;
+}
+.slideshow .slide:first-child{opacity:1;}           /* no-JS fallback: show 外観 */
+.slideshow.js-cycle .slide{
+  opacity:0;
+  transition:opacity .7s ease;
+}
+.slideshow.js-cycle .slide.is-active{opacity:1;}
+@media (prefers-reduced-motion: reduce){
+  .slideshow.js-cycle .slide{transition:none;}
+}
+.cap-swap{color:var(--accent);font-weight:600;}
 .work-figure figcaption{
   font-family:var(--font-mono);
   font-size:.68rem;

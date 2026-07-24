@@ -28,4 +28,26 @@
   } else {
     items.forEach(function(el){ el.classList.add('is-visible'); });
   }
+
+  // crossfade slideshows: alternate 外観 / 回路図 every 3s
+  var shows = document.querySelectorAll('[data-cycle]');
+  shows.forEach(function(box){
+    var slides = box.querySelectorAll('.slide');
+    if(slides.length < 2){ if(slides[0]) slides[0].classList.add('is-active'); return; }
+    box.classList.add('js-cycle');
+    var i = 0;
+    slides[0].classList.add('is-active');
+    var caption = box.parentNode.querySelector('.cap-swap');
+    if(caption && slides[0].getAttribute('data-label')){
+      caption.textContent = slides[0].getAttribute('data-label');
+    }
+    setInterval(function(){
+      slides[i].classList.remove('is-active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-active');
+      if(caption && slides[i].getAttribute('data-label')){
+        caption.textContent = slides[i].getAttribute('data-label');
+      }
+    }, 5000);
+  });
 })();
