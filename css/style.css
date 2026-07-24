@@ -523,7 +523,7 @@ p{margin:0;}
 .timeline-wrap{margin-top:var(--space-7);}
 .eras{
   display:grid;
-  grid-template-columns:56fr 24fr 20fr;
+  grid-template-columns:40fr 40fr 20fr;
   border:1px solid var(--line-strong);
 }
 .era{
